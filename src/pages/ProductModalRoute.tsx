@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useStore } from "../store/useStore";
 import { useCloseProduct } from "../hooks/useProductNavigation";
-import { ProductModal } from "../components/ProductModal";
+import { ProductShowcase } from "../components/ProductShowcase";
 import { PageTransition } from "../components/PageTransition";
 import { AlertCircle, ArrowLeft } from "lucide-react";
 import Shop from "./Shop";
@@ -55,10 +55,10 @@ export default function ProductModalRoute({ isStandalone = false }: Props) {
       <>
         {/* Render Shop in the background for direct links/refreshes */}
         <Shop />
-        <ProductModal product={product} onClose={close} />
+        <ProductShowcase product={product} onClose={close} />
       </>
     );
   }
 
-  return <ProductModal product={product} onClose={close} />;
+  return <ProductShowcase product={product} onClose={close} />;
 }
